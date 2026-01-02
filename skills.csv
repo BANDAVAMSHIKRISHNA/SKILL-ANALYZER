@@ -1,0 +1,86 @@
+role,skill,type
+Data Analyst,Python,Core
+Data Analyst,SQL,Core
+Data Analyst,Statistics,Core
+Data Analyst,Excel,Core
+Data Analyst,Data Cleaning,Core
+Data Analyst,Power BI,Optional
+Data Analyst,Tableau,Optional
+Data Analyst,Machine Learning,Optional
+
+Data Scientist,Python,Core
+Data Scientist,Statistics,Core
+Data Scientist,Machine Learning,Core
+Data Scientist,SQL,Core
+Data Scientist,Pandas,Core
+Data Scientist,NumPy,Core
+Data Scientist,Feature Engineering,Core
+Data Scientist,Deep Learning,Optional
+Data Scientist,Data Visualization,Optional
+
+Full Stack Developer,HTML,Core
+Full Stack Developer,CSS,Core
+Full Stack Developer,JavaScript,Core
+Full Stack Developer,React,Core
+Full Stack Developer,Node.js,Core
+Full Stack Developer,Express.js,Core
+Full Stack Developer,Databases,Core
+Full Stack Developer,REST APIs,Core
+Full Stack Developer,Docker,Optional
+Full Stack Developer,Git,Optional
+
+Backend Developer,Python,Core
+Backend Developer,Java,Core
+Backend Developer,SQL,Core
+Backend Developer,REST APIs,Core
+Backend Developer,Flask,Optional
+Backend Developer,Spring Boot,Optional
+Backend Developer,Authentication,Optional
+Backend Developer,Git,Optional
+
+Frontend Developer,HTML,Core
+Frontend Developer,CSS,Core
+Frontend Developer,JavaScript,Core
+Frontend Developer,React,Core
+Frontend Developer,Responsive Design,Core
+Frontend Developer,TypeScript,Optional
+Frontend Developer,Git,Optional
+
+AI Engineer,Python,Core
+AI Engineer,Machine Learning,Core
+AI Engineer,Deep Learning,Core
+AI Engineer,TensorFlow,Core
+AI Engineer,PyTorch,Optional
+AI Engineer,Model Deployment,Optional
+AI Engineer,MLOps Basics,Optional
+
+DevOps Engineer,Linux,Core
+DevOps Engineer,Docker,Core
+DevOps Engineer,Kubernetes,Core
+DevOps Engineer,CI/CD,Core
+DevOps Engineer,Git,Core
+DevOps Engineer,Shell Scripting,Optional
+DevOps Engineer,Monitoring,Optional
+
+Cloud Engineer,AWS,Core
+Cloud Engineer,Azure,Core
+Cloud Engineer,Linux,Core
+Cloud Engineer,Networking,Core
+Cloud Engineer,Infrastructure as Code,Optional
+Cloud Engineer,Cloud Security,Optional
+
+Cyber Security Analyst,Networking,Core
+Cyber Security Analyst,Linux,Core
+Cyber Security Analyst,Cryptography,Core
+Cyber Security Analyst,Web Security,Core
+Cyber Security Analyst,OWASP Top 10,Core
+Cyber Security Analyst,Vulnerability Assessment,Optional
+Cyber Security Analyst,Penetration Testing,Optional
+
+Software Test Engineer,Manual Testing,Core
+Software Test Engineer,Automation Testing,Core
+Software Test Engineer,Selenium,Core
+Software Test Engineer,Test Case Design,Core
+Software Test Engineer,API Testing,Optional
+Software Test Engineer,Java,Optional
+Software Test Engineer,Python,Optional

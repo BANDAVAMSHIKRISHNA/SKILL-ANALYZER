@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Skill Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<footer class="footer">
+    <p>
+        Developed by <strong>BANDA VAMSHIKRISHNA</strong>  
+        <br>
+        Skill Analyzer Project | 2026
+    </p>
+</footer>
+
+<body>
+
+<div class="container">
+
+    <h1>Skill Analyzer</h1>
+    <p class="subtitle">
+        Analyze your skills or explore required skills for a job role
+    </p>
+
+    <!-- MODE -->
+    <label><b>Select Mode</b></label><br>
+    <label>
+        <input type="radio" name="mode" value="analyze" checked>
+        Analyze My Skills
+    </label>
+    &nbsp;&nbsp;
+    <label>
+        <input type="radio" name="mode" value="role">
+        View Skills for Role
+    </label>
+
+    <br><br>
+
+    <!-- ROLE -->
+    <label><b>Select Job Role</b></label>
+    <select id="role" name="role" required>
+        <option value="">-- Select Role --</option>
+        <option>Data Analyst</option>
+        <option>Data Scientist</option>
+        <option>Full Stack Developer</option>
+        <option>Backend Developer</option>
+        <option>Frontend Developer</option>
+        <option>AI Engineer</option>
+        <option>DevOps Engineer</option>
+        <option>Cloud Engineer</option>
+    </select>
+
+    <br><br>
+
+    <!-- SKILLS -->
+    <label><b>Select Your Skills</b></label>
+    <div class="skills-box">
+
+        <p class="skill-group">Programming</p>
+       <div class="skills-box">
+
+  <div class="skill-group">Programming</div>
+  <label><input type="checkbox" name="skill" value="Python"> Python</label>
+  <label><input type="checkbox" name="skill" value="Java"> Java</label>
+  <label><input type="checkbox" name="skill" value="JavaScript"> JavaScript</label>
+  <label><input type="checkbox" name="skill" value="Git"> Git</label>
+
+  <div class="skill-group">Data & AI</div>
+  <label><input type="checkbox" name="skill" value="SQL"> SQL</label>
+  <label><input type="checkbox" name="skill" value="Statistics"> Statistics</label>
+  <label><input type="checkbox" name="skill" value="Machine Learning"> Machine Learning</label>
+  <label><input type="checkbox" name="skill" value="Deep Learning"> Deep Learning</label>
+  <label><input type="checkbox" name="skill" value="Data Visualization"> Data Visualization</label>
+
+  <div class="skill-group">Web Development</div>
+  <label><input type="checkbox" name="skill" value="HTML"> HTML</label>
+  <label><input type="checkbox" name="skill" value="CSS"> CSS</label>
+  <label><input type="checkbox" name="skill" value="React"> React</label>
+  <label><input type="checkbox" name="skill" value="Node.js"> Node.js</label>
+  <label><input type="checkbox" name="skill" value="REST APIs"> REST APIs</label>
+  <label><input type="checkbox" name="skill" value="Databases"> Databases</label>
+
+  <div class="skill-group">Backend</div>
+  <label><input type="checkbox" name="skill" value="Django"> Django</label>
+  <label><input type="checkbox" name="skill" value="Flask"> Flask</label>
+  <label><input type="checkbox" name="skill" value="Spring Boot"> Spring Boot</label>
+  <label><input type="checkbox" name="skill" value="Express.js"> Express.js</label>
+  <label><input type="checkbox" name="skill" value="Authentication"> Authentication</label>
+
+  <div class="skill-group">DevOps & Cloud</div>
+  <label><input type="checkbox" name="skill" value="Docker"> Docker</label>
+  <label><input type="checkbox" name="skill" value="Kubernetes"> Kubernetes</label>
+  <label><input type="checkbox" name="skill" value="AWS"> AWS</label>
+  <label><input type="checkbox" name="skill" value="Linux"> Linux</label>
+  <label><input type="checkbox" name="skill" value="CI/CD"> CI/CD</label>
+
+</div>
+
+
+    <br>
+
+    <!-- OPTIONAL TEXT -->
+    <label><b>Describe Your Skills (Optional)</b></label>
+    <textarea id="resumeText"
+        placeholder="Mention experience, projects, tools, or certifications..."></textarea>
+
+    <br>
+
+    <!-- BUTTON -->
+    <button onclick="handleAction()">Submit</button>
+
+    <!-- ANALYSIS RESULT -->
+    <div id="result" class="hidden">
+        <h2>Analysis Result</h2>
+        <p><b>Readiness Score:</b> <span id="score"></span></p>
+
+        <h3>Missing Skills</h3>
+        <ul id="missing"></ul>
+    </div>
+
+    <!-- ROLE SKILLS -->
+    <div id="roleResult" class="hidden">
+        <h2>Required Skills</h2>
+        <h3>Core</h3>
+        <ul id="coreSkills"></ul>
+
+        <h3>Optional</h3>
+        <ul id="optionalSkills"></ul>
+    </div>
+
+</div>
+
+<script>
+function handleAction() {
+    const mode = document.querySelector('input[name="mode"]:checked').value;
+    if (mode === "analyze") {
+        analyzeSkills();
+    } else {
+        viewRoleSkills();
+    }
+}
+
+function analyzeSkills() {
+
+    const role = document.getElementById("role").value;
+    if (!role) {
+        alert("Please select a job role");
+        return;
+    }
+
+    const checked = document.querySelectorAll('input[name="skill"]:checked');
+    let skills = [];
+    checked.forEach(cb => skills.push(cb.value));
+
+    const text = document.getElementById("resumeText").value || "";
+
+    const formData = new FormData();
+    formData.append("role", role);
+    formData.append("skills", JSON.stringify(skills));
+    formData.append("text", text);
+
+    fetch("/analyze", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        document.getElementById("roleResult").classList.add("hidden");
+        document.getElementById("result").classList.remove("hidden");
+
+        document.getElementById("score").innerText = data.match_score + "%";
+
+        const list = document.getElementById("missing");
+        list.innerHTML = "";
+
+        if (data.missing_skills.length === 0) {
+            list.innerHTML = "<li>No missing skills 🎉</li>";
+        } else {
+            data.missing_skills.forEach(skill => {
+                list.innerHTML += `<li>${skill}</li>`;
+            });
+        }
+
+        document.getElementById("result")
+            .scrollIntoView({ behavior: "smooth" });
+    });
+}
+
+function viewRoleSkills() {
+
+    const role = document.getElementById("role").value;
+    if (!role) {
+        alert("Please select a job role");
+        return;
+    }
+
+    fetch("/role-skills", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ role: role })
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        document.getElementById("result").classList.add("hidden");
+        document.getElementById("roleResult").classList.remove("hidden");
+
+        document.getElementById("coreSkills").innerHTML = "";
+        document.getElementById("optionalSkills").innerHTML = "";
+
+        data.core.forEach(skill => {
+            document.getElementById("coreSkills").innerHTML += `<li>${skill}</li>`;
+        });
+
+        data.optional.forEach(skill => {
+            document.getElementById("optionalSkills").innerHTML += `<li>${skill}</li>`;
+        });
+
+        document.getElementById("roleResult")
+            .scrollIntoView({ behavior: "smooth" });
+    });
+}
+</script>
+
+</body>
+</html>
