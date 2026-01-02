@@ -44,9 +44,24 @@ This project is designed for **college submission, internships, and placement de
 
 ## 📁 Project Structure
 
+SKILL-ANALYZER/
+│
+├── app.py # Flask backend
+├── skills.csv # Role–skill mapping dataset
+├── requirements.txt # Project dependencies
+│
+├── templates/
+│ └── index.html # Frontend HTML
+│
+├── static/
+│ └── style.css # Application styling
+│
+└── README.md # Project documentation
+
+---
 
 ## 👨‍💻 Author
 
 **Banda Vamshikrishna**  
-B.Tech – Computer Science  
+B.Tech – Computer Science Engineering (AI)  
 Skill Analyzer Project (2026)
